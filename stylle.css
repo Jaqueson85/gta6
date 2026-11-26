@@ -1,0 +1,69 @@
+body{
+    text-align: center;
+    background-color: black;
+}
+
+header {
+    text-align: center;
+}
+.title{
+    color: aquamarine;
+}
+main{ 
+    display: flex;
+    justify-content: center;
+}
+
+.holographic-card{
+    width: 400px;
+    height: 200px;
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    transition: all 0.5s ease;
+}
+.holographic-card img{
+    color: rgb(0, 0, 0);
+    position: relative;
+    z-index: 2;
+}
+.holographic-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    0deg, 
+    transparent, 
+    transparent 30%, 
+    rgb(177, 34, 134)
+  );
+  transform: rotate(-45deg);
+  transition: all 0.5s ease;
+  opacity: 0;
+}
+
+.holographic-card:hover{
+    transform: scale(1.05);
+    box-shadow: 0 0 20px  rgba(241, 212, 46, 0.596);
+}
+
+.holographic-card:hover::before{
+    opacity: 1;
+    transform: rotate(-45deg) translateY(100%);
+}
+.top{
+    height: 200px;
+    width: 200px;
+}
+.outra{
+    position: absolute;
+    top: 40%;
+    left: 55%;
+}
